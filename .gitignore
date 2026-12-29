@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+.idea/
+node_modules/
+.env
+*.tfstate*
+.terraform/
+.claude/settings.local.json
