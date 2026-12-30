@@ -150,5 +150,9 @@ Leaving the variable out works too, because .NET images listen on all addresses,
 
 ## My notes
 
-<!-- 3-5 lines in your own words -->
 
+- **Does root matter in a container?** The most valuable things (database password, other services) are reachable without root. But containers share the host's kernel, so root does far more damage if someone breaks out. Second line of defence, cheap to add.
+- **`localhost` inside a container is that container only.** To be reachable, an app must listen on all addresses: `http://+:8080` or `0.0.0.0`.
+- **Building an image never changes running containers.** They keep the old image until replaced, so two versions can run side by side.
+- **Cache changes speed, not the result.** The first changed step makes the later steps in that stage run again.
+- **Files in a container** survive a restart but not `docker rm`. Anything worth keeping goes in a volume.
