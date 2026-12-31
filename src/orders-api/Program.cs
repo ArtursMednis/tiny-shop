@@ -51,7 +51,7 @@ app.MapGet("/orders/{id:guid}", async (Guid id) =>
 
 app.MapPost("/orders", async (CreateOrder request) =>
 {
-    if (string.IsNullOrWhiteSpace(request.Product) || request.Quantity < 1)
+    if (string.IsNullOrWhiteSpace(request.Product) || request.Quantity is < 1 or > 100)
         return Results.BadRequest(new { error = "product is required and quantity must be at least 1" });
 
     var order = new Order(Guid.NewGuid(), request.Product, request.Quantity, "pending", DateTime.UtcNow);
