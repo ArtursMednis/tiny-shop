@@ -49,6 +49,7 @@ public sealed class OrdersApiTests(OrdersApiFixture fixture) : IClassFixture<Ord
 
     [Theory]
     [InlineData("Keyboard", 0)]
+	[InlineData("Keyboard", 101)]
     [InlineData("", 1)]
     public async Task An_invalid_order_is_rejected(string product, int quantity)
     {
